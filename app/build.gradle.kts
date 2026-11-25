@@ -93,6 +93,13 @@ dependencies {
 // Obligatorio para usar JUnit 5 / Kotest
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+
+    // Muestra en la terminal el resultado de cada prueba
+    testLogging {
+        events("passed", "failed", "skipped")
+        showStandardStreams = false
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }
 
 // Cobertura: solo se mide la LÓGICA (ViewModels, repositorios, manejo de errores de la API y hash de claves).
